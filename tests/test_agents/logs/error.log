@@ -1,0 +1,31 @@
+2026-01-05 17:58:13.284 | ERROR    | app.core.store:initialize:61 - ❌ Store 初始化失败: Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-01-06 11:32:41.205 | ERROR    | app.core.store:initialize:74 - ❌ Store 初始化失败: AsyncPostgresStore.__init__() got an unexpected keyword argument 'connection'
+2026-01-21 13:49:37.628 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 13:53:26.281 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 13:54:06.048 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:03:44.667 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:08:32.142 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-01-21 14:11:32.116 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:21:20.580 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:23:07.524 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:39:34.672 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:41:25.196 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:41:35.533 | ERROR    | app.core.store:initialize:53 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:58:14.117 | ERROR    | app.core.store:initialize:55 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 14:58:14.145 | ERROR    | app.core.store:get_user_profile:128 - ❌ 获取用户画像失败: Event loop is closed
+2026-01-21 15:03:18.884 | ERROR    | app.core.store:initialize:78 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 15:03:18.911 | ERROR    | app.core.store:get_user_profile:151 - ❌ 获取用户画像失败: Event loop is closed
+2026-01-21 15:09:13.368 | ERROR    | app.core.store:initialize:78 - ❌ Store 初始化失败: pool initialization incomplete after 30.0 sec
+2026-01-21 15:11:21.222 | ERROR    | app.core.store:initialize:73 - ❌ Store 初始化失败: pool initialization incomplete after 30.0 sec
+2026-01-21 15:21:30.815 | ERROR    | app.core.checkpointer:initialize:74 - ❌ Checkpointer 初始化失败: pool initialization incomplete after 10.0 sec
+2026-01-21 15:27:38.203 | ERROR    | app.core.store:initialize:73 - ❌ Store 初始化失败: pool initialization incomplete after 30.0 sec
+2026-01-21 15:33:31.637 | ERROR    | app.core.store:initialize:73 - ❌ Store 初始化失败: pool initialization incomplete after 30.0 sec
+2026-01-21 15:33:38.750 | ERROR    | app.core.store:initialize:73 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 15:37:08.278 | ERROR    | app.core.store:initialize:69 - ❌ Store 初始化失败: the connection is closed
+2026-01-21 15:39:48.417 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: '_AsyncGeneratorContextManager' object has no attribute 'get'
+2026-01-21 15:57:46.024 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: Event loop is closed
+2026-01-21 15:57:46.045 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: Event loop is closed
+2026-01-21 16:00:52.875 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: Event loop is closed
+2026-01-21 16:00:52.876 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: Event loop is closed
+2026-01-21 16:03:25.363 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: Event loop is closed
+2026-01-21 16:03:25.365 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: Event loop is closed

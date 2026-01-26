@@ -1,0 +1,1235 @@
+2026-01-14 14:56:09.157 | ERROR    | app.api.v1.chat:get_complete_response:180 - 生成响应错误: Middleware returned unknown tool names: ['query_destination_info', 'query_destination_info']
+
+Available client-side tools: ['generate_itinerary_tool', 'generate_order_tool', 'go_back_to_destination', 'go_back_to_requirement', 'record_requirement_tool', 'select_accommodation_tool', 'select_destination_tool', 'select_food_tool', 'select_transport_tool', 'summarize_budget_tool']
+
+To fix this issue:
+1. Ensure the tools are passed to create_agent() via the 'tools' parameter
+2. If using custom middleware with tools, ensure they're registered via middleware.tools attribute
+3. Verify that tool names in ModelRequest.tools match the actual tool.name values
+Note: Built-in provider tools (dict format) can be added dynamically.
+2026-01-16 14:22:23.528 | ERROR    | app.core.store:initialize:66 - ❌ Store 初始化失败: connection timeout expired
+2026-01-16 14:22:23.529 | ERROR    | app.main:lifespan:53 - 应用启动失败: connection timeout expired
+2026-01-19 15:01:57.199 | ERROR    | app.api.v1.chat:generate_sse_stream:89 - ❌ 流式生成错误: 'coroutine' object has no attribute 'astream'
+2026-01-19 15:08:39.055 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 68, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 71, in generate_sse_stream
+    async for chunk in agent.astream(
+
+AttributeError: 'coroutine' object has no attribute 'astream'
+2026-01-19 15:09:54.139 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 68, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 71, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2808, in astream
+    ) = self._defaults(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2379, in _defaults
+    raise ValueError(
+
+ValueError: Checkpointer requires one or more of the following 'configurable' keys: thread_id, checkpoint_ns, checkpoint_id
+2026-01-19 15:12:38.908 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 68, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 71, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2808, in astream
+    ) = self._defaults(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2379, in _defaults
+    raise ValueError(
+
+ValueError: Checkpointer requires one or more of the following 'configurable' keys: thread_id, checkpoint_ns, checkpoint_id
+2026-01-19 15:26:09.327 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 68, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 68, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 197, in aget_tuple
+    async with self._cursor() as cur:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 363, in _cursor
+    async with self.lock, _ainternal.get_connection(self.conn) as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\_ainternal.py", line 20, in get_connection
+    async with conn.connection() as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 216, in connection
+    conn = await self.getconn(timeout=timeout)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 251, in getconn
+    raise PoolTimeout(
+
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+2026-01-19 15:29:31.787 | ERROR    | app.api.v1.chat:generate_sse_stream:111 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 68, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 73, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 197, in aget_tuple
+    async with self._cursor() as cur:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 363, in _cursor
+    async with self.lock, _ainternal.get_connection(self.conn) as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\_ainternal.py", line 20, in get_connection
+    async with conn.connection() as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 216, in connection
+    conn = await self.getconn(timeout=timeout)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 251, in getconn
+    raise PoolTimeout(
+
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+2026-01-19 15:35:30.005 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 68, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 68, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+
+TypeError: InMemorySaver.aget_tuple() missing 1 required positional argument: 'config'
+2026-01-19 15:42:03.843 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 70, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 68, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 197, in aget_tuple
+    async with self._cursor() as cur:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 363, in _cursor
+    async with self.lock, _ainternal.get_connection(self.conn) as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\_ainternal.py", line 20, in get_connection
+    async with conn.connection() as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 216, in connection
+    conn = await self.getconn(timeout=timeout)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 251, in getconn
+    raise PoolTimeout(
+
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+2026-01-19 15:45:23.700 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 74, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 68, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 197, in aget_tuple
+    async with self._cursor() as cur:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 363, in _cursor
+    async with self.lock, _ainternal.get_connection(self.conn) as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\_ainternal.py", line 20, in get_connection
+    async with conn.connection() as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 216, in connection
+    conn = await self.getconn(timeout=timeout)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 251, in getconn
+    raise PoolTimeout(
+
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+2026-01-19 15:57:21.153 | ERROR    | app.core.store:initialize:66 - ❌ Store 初始化失败: Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-01-19 16:00:49.763 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\main.py", line 89, in <module>
+    uvicorn.run(app, host=settings.app_host, port=settings.app_port)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 68, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 197, in aget_tuple
+    async with self._cursor() as cur:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 363, in _cursor
+    async with self.lock, _ainternal.get_connection(self.conn) as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\_ainternal.py", line 20, in get_connection
+    async with conn.connection() as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 216, in connection
+    conn = await self.getconn(timeout=timeout)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 251, in getconn
+    raise PoolTimeout(
+
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+2026-01-19 16:09:15.051 | ERROR    | app.core.checkpointer:initialize:74 - ❌ Checkpointer 初始化失败: pool initialization incomplete after 30.0 sec
+2026-01-19 16:22:02.907 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 23, in <module>
+    uvicorn.run(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 68, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 197, in aget_tuple
+    async with self._cursor() as cur:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 363, in _cursor
+    async with self.lock, _ainternal.get_connection(self.conn) as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\_ainternal.py", line 20, in get_connection
+    async with conn.connection() as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 216, in connection
+    conn = await self.getconn(timeout=timeout)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 251, in getconn
+    raise PoolTimeout(
+
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+2026-01-19 16:25:15.578 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 23, in <module>
+    uvicorn.run(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\main.py", line 594, in run
+    server.run()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\uvicorn\server.py", line 67, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "E:\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "E:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 68, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 197, in aget_tuple
+    async with self._cursor() as cur:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 363, in _cursor
+    async with self.lock, _ainternal.get_connection(self.conn) as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\_ainternal.py", line 20, in get_connection
+    async with conn.connection() as conn:
+  File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 216, in connection
+    conn = await self.getconn(timeout=timeout)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg_pool\pool_async.py", line 251, in getconn
+    raise PoolTimeout(
+
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+2026-01-19 16:27:52.946 | ERROR    | app.core.checkpointer:initialize:74 - ❌ Checkpointer 初始化失败: pool initialization incomplete after 30.0 sec
+2026-01-19 16:29:55.310 | ERROR    | app.api.v1.chat:generate_sse_stream:106 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 68, in generate_sse_stream
+    async for chunk in agent.astream(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 137, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_write.py", line 99, in _awrite
+    self.do_write(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_write.py", line 126, in do_write
+    write(_assemble_writes(writes))
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_write.py", line 181, in _assemble_writes
+    if ww := w.mapper(w.value):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\graph\state.py", line 1015, in _get_updates
+    raise InvalidUpdateError(msg)
+
+langgraph.errors.InvalidUpdateError: Expected dict, got [HumanMessage(content='能给我制定一份旅行计划吗', additional_kwargs={}, response_metadata={})]
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE
+During task with name '__start__' and id '74fb84c0-4b33-635d-990c-ed3a0d6c8343'
+2026-01-19 16:47:25.201 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 74, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 198, in aget_tuple
+    await cur.execute(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg\cursor_async.py", line 117, in execute
+    raise ex.with_traceback(None)
+
+psycopg.OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-19 16:48:53.285 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 74, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 198, in aget_tuple
+    await cur.execute(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg\cursor_async.py", line 117, in execute
+    raise ex.with_traceback(None)
+
+psycopg.OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-19 17:08:50.590 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 74, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 198, in aget_tuple
+    await cur.execute(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg\cursor_async.py", line 117, in execute
+    raise ex.with_traceback(None)
+
+psycopg.OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-19 17:23:19.027 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 74, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 198, in aget_tuple
+    await cur.execute(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg\cursor_async.py", line 117, in execute
+    raise ex.with_traceback(None)
+
+psycopg.OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-19 17:24:07.011 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 74, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 198, in aget_tuple
+    await cur.execute(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg\cursor_async.py", line 117, in execute
+    raise ex.with_traceback(None)
+
+psycopg.OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-19 17:30:32.017 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 74, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 132, in arun_with_retry
+    async for _ in task.proc.astream(task.input, config):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 839, in astream
+    output = await asyncio.create_task(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 904, in _consume_aiter
+    async for chunk in it:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1168, in astream
+    yield await self.ainvoke(input, config, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1189, in amodel_node
+    response = await awrap_model_call_handler(request, _execute_model_async)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 231, in normalized_single
+    result = await single_handler(request, handler)
+
+  File "E:\FastAPIProject9\app\core\middleware.py", line 75, in awrap_model_call
+    return await handler(modified_request)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1157, in _execute_model_async
+    output = await model_.ainvoke(messages)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 5561, in ainvoke
+    return await self.bound.ainvoke(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 421, in ainvoke
+    llm_result = await self.agenerate_prompt(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1128, in agenerate_prompt
+    return await self.agenerate(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1086, in agenerate
+    raise exceptions[0]
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1296, in _agenerate_with_cache
+    async for chunk in self._astream(messages, stop=stop, **kwargs):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\chat_models\tongyi.py", line 760, in _astream
+    async for stream_resp, is_last_chunk in agenerate_with_last_element_mark(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\llms\tongyi.py", line 155, in agenerate_with_last_element_mark
+    async for next_item in iterator:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\chat_models\tongyi.py", line 641, in astream_completion_with_retry
+    async for chunk in _AioTongyiGenerator(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\chat_models\tongyi.py", line 627, in __anext__
+    value = await asyncio.get_running_loop().run_in_executor(
+  File "E:\python\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\chat_models\tongyi.py", line 637, in _safe_next
+    return next(self.generator)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\chat_models\tongyi.py", line 573, in _stream_completion_with_retry
+    delta_resp = self.subtract_client_response(resp, prev_resp)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\chat_models\tongyi.py", line 602, in subtract_client_response
+    prev_function = prev_message["tool_calls"][index]["function"]
+
+IndexError: list index out of range
+During task with name 'model' and id 'cd9086a2-37e2-259d-dac3-27d7820325b3'
+2026-01-19 17:39:19.991 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\chat_models\openai.py", line 334, in validate_environment
+    import openai
+
+ModuleNotFoundError: No module named 'openai'
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 65, in generate_sse_stream
+    agent = await create_travel_agent()
+
+  File "E:\FastAPIProject9\app\agents\handoffs\travel_agent.py", line 56, in create_travel_agent
+    llm = get_llm()
+
+  File "E:\FastAPIProject9\app\agents\handoffs\travel_agent.py", line 36, in get_llm
+    return ChatOpenAI(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\_api\deprecation.py", line 221, in warn_if_direct_instance
+    return wrapped(self, *args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\load\serializable.py", line 116, in __init__
+    super().__init__(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\pydantic\main.py", line 250, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\pydantic\_internal\_decorators_v1.py", line 148, in _wrapper1
+    return validator(values)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\utils\pydantic.py", line 184, in wrapper
+    return func(cls, values)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_community\chat_models\openai.py", line 337, in validate_environment
+    raise ImportError(
+
+ImportError: Could not import openai python package. Please install it with `pip install openai`.
+2026-01-19 17:42:37.436 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 74, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 132, in arun_with_retry
+    async for _ in task.proc.astream(task.input, config):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 839, in astream
+    output = await asyncio.create_task(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 904, in _consume_aiter
+    async for chunk in it:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1168, in astream
+    yield await self.ainvoke(input, config, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1189, in amodel_node
+    response = await awrap_model_call_handler(request, _execute_model_async)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 231, in normalized_single
+    result = await single_handler(request, handler)
+
+  File "E:\FastAPIProject9\app\core\middleware.py", line 75, in awrap_model_call
+    return await handler(modified_request)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1152, in _execute_model_async
+    model_, effective_response_format = _get_bound_model(request)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1083, in _get_bound_model
+    request.model.bind_tools(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1540, in bind_tools
+    raise NotImplementedError
+
+NotImplementedError
+During task with name 'model' and id '135c4260-711b-6db5-d897-a4e5baa96304'
+2026-01-19 17:43:50.860 | ERROR    | app.api.v1.chat:generate_sse_stream:118 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 74, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 132, in arun_with_retry
+    async for _ in task.proc.astream(task.input, config):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 839, in astream
+    output = await asyncio.create_task(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 904, in _consume_aiter
+    async for chunk in it:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1168, in astream
+    yield await self.ainvoke(input, config, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1189, in amodel_node
+    response = await awrap_model_call_handler(request, _execute_model_async)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 231, in normalized_single
+    result = await single_handler(request, handler)
+
+  File "E:\FastAPIProject9\app\core\middleware.py", line 75, in awrap_model_call
+    return await handler(modified_request)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1152, in _execute_model_async
+    model_, effective_response_format = _get_bound_model(request)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1083, in _get_bound_model
+    request.model.bind_tools(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1540, in bind_tools
+    raise NotImplementedError
+
+NotImplementedError
+During task with name 'model' and id '946aa0b9-130a-f20a-10aa-953fb1002284'
+2026-01-22 09:46:43.552 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 72, in generate_sse_stream
+    "user_id": user.id,
+
+AttributeError: 'Depends' object has no attribute 'id'
+2026-01-22 09:50:04.259 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: sequence item 1: expected str instance, asyncpg.pgproto.pgproto.UUID found
+2026-01-22 09:50:04.260 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: sequence item 1: expected str instance, asyncpg.pgproto.pgproto.UUID found
+2026-01-22 14:06:58.325 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 76, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 132, in arun_with_retry
+    async for _ in task.proc.astream(task.input, config):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 839, in astream
+    output = await asyncio.create_task(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 904, in _consume_aiter
+    async for chunk in it:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1168, in astream
+    yield await self.ainvoke(input, config, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1189, in amodel_node
+    response = await awrap_model_call_handler(request, _execute_model_async)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 231, in normalized_single
+    result = await single_handler(request, handler)
+
+  File "E:\FastAPIProject9\app\core\middleware.py", line 96, in awrap_model_call
+    return await handler(modified_request)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1152, in _execute_model_async
+    model_, effective_response_format = _get_bound_model(request)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1019, in _get_bound_model
+    raise ValueError(msg)
+
+ValueError: Middleware returned unknown tool names: ['update_travel_style_tool', 'update_dietary_restriction_tool', 'update_food_preference_tool', 'add_travel_record_tool']
+
+Available client-side tools: ['check_current_progress', 'find-hotels', 'flightHappinessIndex', 'generate_itinerary_tool', 'generate_order_tool', 'get-current-date', 'get-interline-tickets', 'get-station-by-telecode', 'get-station-code-by-names', 'get-station-code-of-citys', 'get-stations-code-in-city', 'get-tickets', 'get-train-route-stations', 'getFlightTransferInfo', 'getFutureWeatherByAirport', 'getRealtimeLocationByAnum', 'getTodayDate', 'get_weather_forecast', 'go_back_to_accommodation', 'go_back_to_budget', 'go_back_to_destination', 'go_back_to_food', 'go_back_to_itinerary', 'go_back_to_requirement', 'go_back_to_step', 'go_back_to_transport', 'maps_around_search', 'maps_direction_bicycling', 'maps_direction_driving', 'maps_direction_transit_integrated', 'maps_direction_walking', 'maps_distance', 'maps_geo', 'maps_ip_location', 'maps_regeocode', 'maps_schema_navi', 'maps_schema_personal_map', 'maps_schema_take_taxi', 'maps_search_detail', 'maps_text_search', 'maps_weather', 'query_destination_info', 'query_transport_options', 'record_requirement_tool', 'searchFlightItineraries', 'searchFlightsByDepArr', 'searchFlightsByNumber', 'search_travel_info', 'select_accommodation_tool', 'select_destination_tool', 'select_food_tool', 'select_transport_tool', 'summarize_budget_tool']
+
+To fix this issue:
+1. Ensure the tools are passed to create_agent() via the 'tools' parameter
+2. If using custom middleware with tools, ensure they're registered via middleware.tools attribute
+3. Verify that tool names in ModelRequest.tools match the actual tool.name values
+Note: Built-in provider tools (dict format) can be added dynamically.
+During task with name 'model' and id '709f3a38-c91f-ba6d-558a-edc0c2c4e903'
+2026-01-22 14:07:25.698 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 76, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 132, in arun_with_retry
+    async for _ in task.proc.astream(task.input, config):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 839, in astream
+    output = await asyncio.create_task(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 904, in _consume_aiter
+    async for chunk in it:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1168, in astream
+    yield await self.ainvoke(input, config, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1189, in amodel_node
+    response = await awrap_model_call_handler(request, _execute_model_async)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 231, in normalized_single
+    result = await single_handler(request, handler)
+
+  File "E:\FastAPIProject9\app\core\middleware.py", line 96, in awrap_model_call
+    return await handler(modified_request)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1152, in _execute_model_async
+    model_, effective_response_format = _get_bound_model(request)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1019, in _get_bound_model
+    raise ValueError(msg)
+
+ValueError: Middleware returned unknown tool names: ['update_travel_style_tool', 'update_dietary_restriction_tool', 'update_food_preference_tool', 'add_travel_record_tool']
+
+Available client-side tools: ['check_current_progress', 'find-hotels', 'flightHappinessIndex', 'generate_itinerary_tool', 'generate_order_tool', 'get-current-date', 'get-interline-tickets', 'get-station-by-telecode', 'get-station-code-by-names', 'get-station-code-of-citys', 'get-stations-code-in-city', 'get-tickets', 'get-train-route-stations', 'getFlightTransferInfo', 'getFutureWeatherByAirport', 'getRealtimeLocationByAnum', 'getTodayDate', 'get_weather_forecast', 'go_back_to_accommodation', 'go_back_to_budget', 'go_back_to_destination', 'go_back_to_food', 'go_back_to_itinerary', 'go_back_to_requirement', 'go_back_to_step', 'go_back_to_transport', 'maps_around_search', 'maps_direction_bicycling', 'maps_direction_driving', 'maps_direction_transit_integrated', 'maps_direction_walking', 'maps_distance', 'maps_geo', 'maps_ip_location', 'maps_regeocode', 'maps_schema_navi', 'maps_schema_personal_map', 'maps_schema_take_taxi', 'maps_search_detail', 'maps_text_search', 'maps_weather', 'query_destination_info', 'query_transport_options', 'record_requirement_tool', 'searchFlightItineraries', 'searchFlightsByDepArr', 'searchFlightsByNumber', 'search_travel_info', 'select_accommodation_tool', 'select_destination_tool', 'select_food_tool', 'select_transport_tool', 'summarize_budget_tool']
+
+To fix this issue:
+1. Ensure the tools are passed to create_agent() via the 'tools' parameter
+2. If using custom middleware with tools, ensure they're registered via middleware.tools attribute
+3. Verify that tool names in ModelRequest.tools match the actual tool.name values
+Note: Built-in provider tools (dict format) can be added dynamically.
+During task with name 'model' and id 'd11c7d9c-911b-a3da-0963-a3dce7832ac3'
+2026-01-22 14:21:12.380 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-22 14:21:12.381 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-22 14:44:28.524 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-22 14:44:28.524 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-22 14:58:11.855 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-22 14:58:11.855 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
