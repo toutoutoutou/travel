@@ -22,9 +22,9 @@ async def init_database():
 
     try:
         # 1. 初始化业务表（用户、会话、消息）
-        # app_logger.info("初始化业务表...")
-        # await init_db()
-        # app_logger.info("✅ 业务表创建成功")
+        app_logger.info("初始化业务表...")
+        await init_db()
+        app_logger.info("✅ 业务表创建成功")
 
         # 2. 初始化 LangGraph Checkpointer 表
         async with AsyncConnectionPool(conninfo=db_url, min_size=2, max_size=10) as pool:

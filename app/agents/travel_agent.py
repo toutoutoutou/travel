@@ -7,56 +7,13 @@
 @Software: PyCharm
 """
 import asyncio
-import os
 import sys
 import uuid
 if sys.platform.startswith("win"):
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
-
-from langchain.agents import create_agent
-from dotenv import load_dotenv
-from langchain_community.chat_models import ChatTongyi
-from langchain_core.messages import HumanMessage, AIMessage
-from langgraph.checkpoint.memory import InMemorySaver
-
 from app.agents.handoffs.travel_agent import create_travel_agent
-from app.core.state import TravelState
-
-from app.tools.state_transition import (
-    record_requirement_tool,
-    select_destination_tool,
-    select_transport_tool,
-    select_accommodation_tool,
-    select_food_tool,
-    generate_itinerary_tool,
-    summarize_budget_tool,
-    generate_order_tool,
-    go_back_to_requirement,
-    go_back_to_destination
-)
-
-load_dotenv()
-
-model = ChatTongyi(
-    model="qwen-max",
-    api_key=os.getenv("DASHSCOPE_API_KEY"),
-)
-
-all_tools = [
-    record_requirement_tool,
-    select_destination_tool,
-    select_transport_tool,
-    select_accommodation_tool,
-    select_food_tool,
-    generate_itinerary_tool,
-    summarize_budget_tool,
-    generate_order_tool,
-    go_back_to_requirement,
-    go_back_to_destination
-]
-
-
+from langchain_core.messages import HumanMessage, AIMessage
 
 async def run_interactive_chat():
     """

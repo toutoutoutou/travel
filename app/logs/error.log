@@ -1233,3 +1233,759 @@ During task with name 'model' and id 'd11c7d9c-911b-a3da-0963-a3dce7832ac3'
 2026-01-22 14:58:11.855 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
 	This probably means the server terminated abnormally
 	before or while processing the request.
+2026-01-26 15:33:58.386 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 76, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 198, in aget_tuple
+    await cur.execute(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg\cursor_async.py", line 117, in execute
+    raise ex.with_traceback(None)
+
+psycopg.OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-01-28 17:28:30.366 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+  + Exception Group Traceback (most recent call last):
+  |
+  |   File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+  |     loop.run_until_complete(server.serve())
+  |
+  |   File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+  |     self.run_forever()
+  |   File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+  |     self._run_once()
+  |   File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+  |     handle._run()
+  |   File "E:\python\Lib\asyncio\events.py", line 89, in _run
+  |     self._context.run(self._callback, *self._args)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+  |     await func()
+  |
+  | > File "E:\FastAPIProject9\app\api\v1\chat.py", line 66, in generate_sse_stream
+  |     agent = await create_travel_agent()
+  |
+  |   File "E:\FastAPIProject9\app\agents\handoffs\travel_agent.py", line 56, in create_travel_agent
+  |     all_mcp_tools = await get_all_mcp_tools()
+  |
+  |   File "E:\FastAPIProject9\app\tools\mcp_tools.py", line 22, in get_all_mcp_tools
+  |     tools = await manager.get_tools()
+  |
+  |   File "E:\FastAPIProject9\app\mcp_core\client.py", line 144, in get_tools
+  |     self._tools = await self._client.get_tools()
+  |
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\client.py", line 197, in get_tools
+  |     tools_list = await asyncio.gather(*load_mcp_tool_tasks)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\tools.py", line 478, in load_mcp_tools
+  |     async with create_session(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\sessions.py", line 410, in create_session
+  |     async with _create_streamable_http_session(**params) as session:
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\sessions.py", line 311, in _create_streamable_http_session
+  |     streamablehttp_client(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 717, in streamablehttp_client
+  |     async with streamable_http_client(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 647, in streamable_http_client
+  |     async with anyio.create_task_group() as tg:
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 565, in handle_request_async
+    |     await self._handle_post_request(ctx)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 358, in _handle_post_request
+    |     response.raise_for_status()
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    |     raise HTTPStatusError(message, request=request, response=self)
+    |
+    | httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'https://mcp.aigohotel.com/mcp'
+    | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+    +------------------------------------
+2026-02-03 11:05:51.651 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+  + Exception Group Traceback (most recent call last):
+  |
+  |   File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+  |     loop.run_until_complete(server.serve())
+  |
+  |   File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+  |     self.run_forever()
+  |   File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+  |     self._run_once()
+  |   File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+  |     handle._run()
+  |   File "E:\python\Lib\asyncio\events.py", line 89, in _run
+  |     self._context.run(self._callback, *self._args)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+  |     await func()
+  |
+  | > File "E:\FastAPIProject9\app\api\v1\chat.py", line 66, in generate_sse_stream
+  |     agent = await create_travel_agent()
+  |
+  |   File "E:\FastAPIProject9\app\agents\handoffs\travel_agent.py", line 56, in create_travel_agent
+  |     all_mcp_tools = await get_all_mcp_tools()
+  |
+  |   File "E:\FastAPIProject9\app\tools\mcp_tools.py", line 22, in get_all_mcp_tools
+  |     tools = await manager.get_tools()
+  |
+  |   File "E:\FastAPIProject9\app\mcp_core\client.py", line 144, in get_tools
+  |     self._tools = await self._client.get_tools()
+  |
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\client.py", line 197, in get_tools
+  |     tools_list = await asyncio.gather(*load_mcp_tool_tasks)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\tools.py", line 478, in load_mcp_tools
+  |     async with create_session(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\sessions.py", line 410, in create_session
+  |     async with _create_streamable_http_session(**params) as session:
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\sessions.py", line 311, in _create_streamable_http_session
+  |     streamablehttp_client(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 717, in streamablehttp_client
+  |     async with streamable_http_client(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 647, in streamable_http_client
+  |     async with anyio.create_task_group() as tg:
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    |     yield
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    |     resp = await self._pool.handle_async_request(req)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    |     raise exc from None
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    |     response = await connection.handle_async_request(
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\http_proxy.py", line 316, in handle_async_request
+    |     stream = await stream.start_tls(**kwargs)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\http11.py", line 376, in start_tls
+    |     return await self._stream.start_tls(ssl_context, server_hostname, timeout)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_backends\anyio.py", line 67, in start_tls
+    |     with map_exceptions(exc_map):
+    |   File "E:\python\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    |     raise to_exc(exc) from exc
+    |
+    | httpcore.ConnectError
+    |
+    |
+    | The above exception was the direct cause of the following exception:
+    |
+    |
+    | Traceback (most recent call last):
+    |
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 565, in handle_request_async
+    |     await self._handle_post_request(ctx)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 340, in _handle_post_request
+    |     async with ctx.client.stream(
+    |   File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    |     return await anext(self.gen)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1583, in stream
+    |     response = await self.send(
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    |     response = await self._send_handling_auth(
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    |     response = await self._send_handling_redirects(
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    |     response = await self._send_single_request(request)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    |     response = await transport.handle_async_request(request)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    |     with map_httpcore_exceptions():
+    |   File "E:\python\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    |     raise mapped_exc(message) from exc
+    |
+    | httpx.ConnectError
+    +------------------------------------
+2026-02-03 11:27:28.375 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 76, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 198, in aget_tuple
+    await cur.execute(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg\cursor_async.py", line 117, in execute
+    raise ex.with_traceback(None)
+
+psycopg.OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 15:57:15.453 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 15:57:15.453 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 16:07:46.243 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 76, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2888, in astream
+    async with AsyncPregelLoop(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_loop.py", line 1264, in __aenter__
+    saved = await self.checkpointer.aget_tuple(self.checkpoint_config)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\checkpoint\postgres\aio.py", line 198, in aget_tuple
+    await cur.execute(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\psycopg\cursor_async.py", line 117, in execute
+    raise ex.with_traceback(None)
+
+psycopg.OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 16:27:36.398 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+  + Exception Group Traceback (most recent call last):
+  |
+  |   File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+  |     loop.run_until_complete(server.serve())
+  |
+  |   File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+  |     self.run_forever()
+  |   File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+  |     self._run_once()
+  |   File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+  |     handle._run()
+  |   File "E:\python\Lib\asyncio\events.py", line 89, in _run
+  |     self._context.run(self._callback, *self._args)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+  |     await func()
+  |
+  | > File "E:\FastAPIProject9\app\api\v1\chat.py", line 66, in generate_sse_stream
+  |     agent = await create_travel_agent()
+  |
+  |   File "E:\FastAPIProject9\app\agents\handoffs\travel_agent.py", line 56, in create_travel_agent
+  |     all_mcp_tools = await get_all_mcp_tools()
+  |
+  |   File "E:\FastAPIProject9\app\tools\mcp_tools.py", line 22, in get_all_mcp_tools
+  |     tools = await manager.get_tools()
+  |
+  |   File "E:\FastAPIProject9\app\mcp_core\client.py", line 144, in get_tools
+  |     self._tools = await self._client.get_tools()
+  |
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\client.py", line 197, in get_tools
+  |     tools_list = await asyncio.gather(*load_mcp_tool_tasks)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\tools.py", line 478, in load_mcp_tools
+  |     async with create_session(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\sessions.py", line 410, in create_session
+  |     async with _create_streamable_http_session(**params) as session:
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_mcp_adapters\sessions.py", line 311, in _create_streamable_http_session
+  |     streamablehttp_client(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 717, in streamablehttp_client
+  |     async with streamable_http_client(
+  |   File "E:\python\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 647, in streamable_http_client
+  |     async with anyio.create_task_group() as tg:
+  |   File "E:\FastAPIProject9\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    |     yield
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    |     resp = await self._pool.handle_async_request(req)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    |     raise exc from None
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    |     response = await connection.handle_async_request(
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\http_proxy.py", line 316, in handle_async_request
+    |     stream = await stream.start_tls(**kwargs)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\http11.py", line 376, in start_tls
+    |     return await self._stream.start_tls(ssl_context, server_hostname, timeout)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_backends\anyio.py", line 67, in start_tls
+    |     with map_exceptions(exc_map):
+    |   File "E:\python\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    |     raise to_exc(exc) from exc
+    |
+    | httpcore.ConnectError
+    |
+    |
+    | The above exception was the direct cause of the following exception:
+    |
+    |
+    | Traceback (most recent call last):
+    |
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 565, in handle_request_async
+    |     await self._handle_post_request(ctx)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\mcp\client\streamable_http.py", line 340, in _handle_post_request
+    |     async with ctx.client.stream(
+    |   File "E:\python\Lib\contextlib.py", line 214, in __aenter__
+    |     return await anext(self.gen)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1583, in stream
+    |     response = await self.send(
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    |     response = await self._send_handling_auth(
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    |     response = await self._send_handling_redirects(
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    |     response = await self._send_single_request(request)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    |     response = await transport.handle_async_request(request)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    |     with map_httpcore_exceptions():
+    |   File "E:\python\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |   File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    |     raise mapped_exc(message) from exc
+    |
+    | httpx.ConnectError
+    +------------------------------------
+2026-02-03 16:35:31.920 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 76, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 132, in arun_with_retry
+    async for _ in task.proc.astream(task.input, config):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 839, in astream
+    output = await asyncio.create_task(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 904, in _consume_aiter
+    async for chunk in it:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1168, in astream
+    yield await self.ainvoke(input, config, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1189, in amodel_node
+    response = await awrap_model_call_handler(request, _execute_model_async)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 231, in normalized_single
+    result = await single_handler(request, handler)
+
+  File "E:\FastAPIProject9\app\core\middleware.py", line 88, in awrap_model_call
+    return await handler(modified_request)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1157, in _execute_model_async
+    output = await model_.ainvoke(messages)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 5570, in ainvoke
+    return await self.bound.ainvoke(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 425, in ainvoke
+    llm_result = await self.agenerate_prompt(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1132, in agenerate_prompt
+    return await self.agenerate(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1090, in agenerate
+    raise exceptions[0]
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1316, in _agenerate_with_cache
+    async for chunk in self._astream(messages, stop=stop, **kwargs):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 3029, in _astream
+    async for chunk in super()._astream(*args, **kwargs):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1550, in _astream
+    async for chunk in response:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\openai\_streaming.py", line 148, in __aiter__
+    async for item in self._iterator:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\openai\_streaming.py", line 195, in __stream__
+    raise APIError(
+
+openai.APIError: <400> InternalError.Algo.InvalidParameter: An assistant message with "tool_calls" must be followed by tool messages responding to each "tool_call_id". The following tool_call_ids did not have response messages: message[43].role
+During task with name 'model' and id '2c9e9583-6a1e-82e5-c3d8-fdde56d06d8f'
+2026-02-03 16:39:23.882 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 76, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 132, in arun_with_retry
+    async for _ in task.proc.astream(task.input, config):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 839, in astream
+    output = await asyncio.create_task(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 904, in _consume_aiter
+    async for chunk in it:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1168, in astream
+    yield await self.ainvoke(input, config, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1189, in amodel_node
+    response = await awrap_model_call_handler(request, _execute_model_async)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 231, in normalized_single
+    result = await single_handler(request, handler)
+
+  File "E:\FastAPIProject9\app\core\middleware.py", line 88, in awrap_model_call
+    return await handler(modified_request)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1157, in _execute_model_async
+    output = await model_.ainvoke(messages)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 5570, in ainvoke
+    return await self.bound.ainvoke(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 425, in ainvoke
+    llm_result = await self.agenerate_prompt(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1132, in agenerate_prompt
+    return await self.agenerate(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1090, in agenerate
+    raise exceptions[0]
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1316, in _agenerate_with_cache
+    async for chunk in self._astream(messages, stop=stop, **kwargs):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 3029, in _astream
+    async for chunk in super()._astream(*args, **kwargs):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1550, in _astream
+    async for chunk in response:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\openai\_streaming.py", line 148, in __aiter__
+    async for item in self._iterator:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\openai\_streaming.py", line 195, in __stream__
+    raise APIError(
+
+openai.APIError: <400> InternalError.Algo.InvalidParameter: An assistant message with "tool_calls" must be followed by tool messages responding to each "tool_call_id". The following tool_call_ids did not have response messages: message[43].role
+During task with name 'model' and id '41cbbb25-b798-4092-a3c2-b03e4b140982'
+2026-02-03 16:52:16.326 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 16:52:16.326 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 16:53:45.602 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 16:53:45.602 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 16:53:52.023 | ERROR    | app.api.v1.chat:generate_sse_stream:120 - ❌ SSE 流式对话错误
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\http_proxy.py", line 316, in handle_async_request
+    stream = await stream.start_tls(**kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_async\http11.py", line 376, in start_tls
+    return await self._stream.start_tls(ssl_context, server_hostname, timeout)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_backends\anyio.py", line 67, in start_tls
+    with map_exceptions(exc_map):
+  File "E:\python\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+
+httpcore.ConnectError
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\openai\_base_client.py", line 1532, in request
+    response = await self._client.send(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "E:\python\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+
+httpx.ConnectError
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "E:\FastAPIProject9\app\run.py", line 36, in <module>
+    loop.run_until_complete(server.serve())
+
+  File "E:\python\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "E:\python\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "E:\python\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+  File "E:\python\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 273, in wrap
+    await func()
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\starlette\responses.py", line 253, in stream_response
+    async for chunk in self.body_iterator:
+
+> File "E:\FastAPIProject9\app\api\v1\chat.py", line 76, in generate_sse_stream
+    async for event in agent.astream_events(
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1514, in astream_events
+    async for event in event_stream:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1082, in _astream_events_implementation_v2
+    await task
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 1037, in consume_astream
+    async for _ in event_streamer.tap_output_aiter(run_id, stream):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 215, in tap_output_aiter
+    async for chunk in output:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2971, in astream
+    async for _ in runner.atick(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 132, in arun_with_retry
+    async for _ in task.proc.astream(task.input, config):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 839, in astream
+    output = await asyncio.create_task(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 904, in _consume_aiter
+    async for chunk in it:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\tracers\event_stream.py", line 192, in tap_output_aiter
+    first = await anext(output, sentinel)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1587, in atransform
+    async for ichunk in input:
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 1168, in astream
+    yield await self.ainvoke(input, config, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1189, in amodel_node
+    response = await awrap_model_call_handler(request, _execute_model_async)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 231, in normalized_single
+    result = await single_handler(request, handler)
+
+  File "E:\FastAPIProject9\app\core\middleware.py", line 88, in awrap_model_call
+    return await handler(modified_request)
+
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain\agents\factory.py", line 1157, in _execute_model_async
+    output = await model_.ainvoke(messages)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 5570, in ainvoke
+    return await self.bound.ainvoke(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 425, in ainvoke
+    llm_result = await self.agenerate_prompt(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1132, in agenerate_prompt
+    return await self.agenerate(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1090, in agenerate
+    raise exceptions[0]
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1316, in _agenerate_with_cache
+    async for chunk in self._astream(messages, stop=stop, **kwargs):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 3029, in _astream
+    async for chunk in super()._astream(*args, **kwargs):
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1545, in _astream
+    response = await self.async_client.create(**payload)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 2678, in create
+    return await self._post(
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\openai\_base_client.py", line 1797, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "E:\FastAPIProject9\.venv\Lib\site-packages\openai\_base_client.py", line 1564, in request
+    raise APIConnectionError(request=request) from err
+
+openai.APIConnectionError: Connection error.
+During task with name 'model' and id 'e48e0a13-3d08-992b-14ec-3d238f24abbb'
+2026-02-03 17:08:34.535 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 17:08:34.537 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 17:45:11.737 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 17:45:11.738 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 17:45:40.485 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-03 17:45:40.485 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-04 13:18:41.324 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-04 13:18:41.326 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-04 13:19:02.466 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-04 13:22:36.657 | ERROR    | app.core.store:get_user_profile:140 - ❌ 获取用户画像失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+2026-02-04 13:22:36.658 | ERROR    | app.core.store:get_travel_history:201 - ❌ 获取出行历史失败: consuming input failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.

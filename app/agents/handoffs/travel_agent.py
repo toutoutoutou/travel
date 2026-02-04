@@ -6,8 +6,6 @@
 @File    : travel_agent.py
 @Software: PyCharm
 """
-from langgraph.checkpoint.memory import MemorySaver
-
 from app.core.checkpointer import get_checkpointer
 from app.tools.mcp_tools import get_all_mcp_tools
 from app.tools.memory_tools import MEMORY_TOOLS
@@ -16,7 +14,7 @@ from app.tools.transport_query import query_transport_options
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 from app.config import settings
-from app.core.state import TravelState, create_initial_state
+from app.core.state import TravelState
 from app.core.middleware import create_step_config_middleware  # 使用工厂函数
 from app.tools.state_transition import (
     record_requirement_tool,
@@ -26,7 +24,7 @@ from app.tools.state_transition import (
     select_food_tool,
     generate_itinerary_tool,
     summarize_budget_tool,
-    generate_order_tool,
+    generate_report_tool,
     ALL_ROLLBACK_TOOLS
 )
 from app.utils.logger import app_logger
@@ -40,7 +38,8 @@ def get_llm():
         api_key=settings.dashscope_api_key,
         temperature=settings.qwen_temperature,
         max_tokens=settings.qwen_max_tokens,
-        streaming=True
+        streaming=True,
+        max_retries=3,  # 自动重试
     )
 
 
@@ -68,7 +67,7 @@ async def create_travel_agent():
         select_food_tool,
         generate_itinerary_tool,
         summarize_budget_tool,
-        generate_order_tool,
+        generate_report_tool,
         *ALL_ROLLBACK_TOOLS,
         query_destination_info,
         query_transport_options,
@@ -86,6 +85,6 @@ async def create_travel_agent():
         checkpointer=checkpointer,
     )
 
-    app_logger.info("✅ Travel Agent（带审批）创建完成")
+    app_logger.info("✅ Travel Agent 创建完成")
 
     return agent

@@ -1,13 +1,3 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-@Time    : 2026/1/6 14:04
-@Author  : GGBOND
-@File    : state_transition.py
-@Software: PyCharm
-"""
-from typing import Literal, Optional
-
 """
 状态转换工具
 用于 Handoffs 流程中的步骤跳转和数据记录
@@ -26,6 +16,7 @@ from app.core.state import (
     FoodType
 )
 from app.utils.logger import app_logger
+from typing import Literal, Optional
 
 
 # ============== 1️.需求收集工具 ==============
@@ -39,8 +30,8 @@ def record_requirement_tool(
         budget_max: float,
         travel_styles: list[str],  # 传入字符串列表，工具内转换
         special_needs: str = "",
-        adult_count: Optional[int]= 1,
-        children_count: Optional[int]= 0,
+        adult_count: Optional[int] = 1,
+        children_count: Optional[int] = 0,
         destination: Optional[str] = None,
         runtime: ToolRuntime[None, TravelState] = None
 ) -> Command:
@@ -412,42 +403,176 @@ def summarize_budget_tool(
             )
         ],
         "budget": budget_breakdown,
-        "current_step": "order_generation"  # 跳转到步骤8
+        "current_step": "report_generation"  # 跳转到步骤8
     })
 
 
-# ============== 8️.订单生成工具 ==============
+# ============== 报告生成工具 ==============
 
 @tool
-def generate_order_tool(
+def generate_report_tool(
         runtime: ToolRuntime[None, TravelState] = None
 ) -> Command:
     """
-    生成最终订单，完成整个旅行规划流程。
+    生成完整的旅行规划报告（Markdown 格式），完成整个旅行规划流程。
 
-    订单包含：
-    - 订单号
-    - 完整行程
+    报告包含：
+    - 旅行概览
+    - 详细行程安排
     - 预算明细
-    - 支付链接（模拟）
+    - 行程流程图（Mermaid）
+    - 注意事项
     """
 
-    app_logger.info("📋 生成订单...")
+    app_logger.info("📋 生成旅行报告...")
 
-    import uuid
-    order_id = f"ORDER-{uuid.uuid4().hex[:8].upper()}"
+    state = runtime.state
+
+    # 获取必要信息
+    requirement = state.get("user_requirement", {})
+    destination = state.get("selected_destination", "未知目的地")
+    transport = state.get("selected_transport", "未知")
+    accommodation = state.get("selected_accommodation_types", [])
+    food_types = state.get("selected_food_types", [])
+    itinerary = state.get("itinerary", [])
+    budget = state.get("budget", {})
+
+    # 交通方式映射
+    transport_labels = {
+        "flight": "✈️ 航班",
+        "train": "🚄 高铁",
+        "driving": "🚗 自驾"
+    }
+    transport_display = transport_labels.get(transport, transport)
+
+    # 住宿类型映射
+    accommodation_labels = {
+        "star_hotel": "星级酒店",
+        "economy_hotel": "经济酒店",
+        "hostel": "特色民宿",
+        "youth_hostel": "青年旅社"
+    }
+    accommodation_display = "、".join([accommodation_labels.get(a, a) for a in accommodation])
+
+    # 餐饮类型映射
+    food_labels = {
+        "specialty": "特色美食",
+        "chain": "连锁快餐",
+        "local": "本地小吃"
+    }
+    food_display = "、".join([food_labels.get(f, f) for f in food_types])
+
+    # 生成行程 Mermaid 流程图
+    mermaid_steps = ["graph TD"]
+    mermaid_steps.append(f"    A[🏠 出发] --> B[{transport_display}]")
+    mermaid_steps.append(f"    B --> C[📍 抵达{destination}]")
+
+    prev_node = "C"
+    for i, day in enumerate(itinerary, 1):
+        day_node = f"D{i}"
+        activities = day.get("activities", [f"第{i}天活动"])
+        activity_text = activities[0] if activities else f"第{i}天"
+        mermaid_steps.append(f"    {prev_node} --> {day_node}[Day{i}: {activity_text}]")
+        prev_node = day_node
+
+    mermaid_steps.append(f"    {prev_node} --> E[🏠 返程]")
+    mermaid_diagram = "\n".join(mermaid_steps)
+
+    # 生成每日行程详情
+    itinerary_details = ""
+    for day in itinerary:
+        day_num = day.get("day_number", 0)
+        activities = day.get("activities", [])
+        meals = day.get("meals", [])
+        accommodation_name = day.get("accommodation", "")
+
+        itinerary_details += f"""
+### 📅 第 {day_num} 天
+
+**活动安排**：
+{chr(10).join([f"- {act}" for act in activities])}
+
+**餐饮**：{", ".join(meals)}
+
+**住宿**：{accommodation_name}
+
+---
+"""
+
+    # 生成预算明细表格
+    budget_table = f"""
+| 项目 | 费用（元） |
+|------|-----------|
+| 🚗 交通 | {budget.get('transport', 0):.2f} |
+| 🏨 住宿 | {budget.get('accommodation', 0):.2f} |
+| 🍽️ 餐饮 | {budget.get('food', 0):.2f} |
+| 🎫 门票 | {budget.get('attractions', 0):.2f} |
+| 📦 其他 | {budget.get('misc', 0):.2f} |
+| **💰 总计** | **{budget.get('total', 0):.2f}** |
+"""
+
+    # 组装完整报告
+    report = f"""# 🌍 {destination}旅行规划报告
+
+---
+
+## 📋 旅行概览
+
+| 项目 | 详情 |
+|------|------|
+| 📍 目的地 | {destination} |
+| 📅 出发日期 | {requirement.get('departure_date', '待定')} |
+| 🗓️ 行程天数 | {requirement.get('travel_days', 0)} 天 |
+| 👨‍👩‍👧‍👦 出行人数 | {requirement.get('adult_count', 0)} 成人 + {requirement.get('children_count', 0)} 儿童 |
+| 🚗 交通方式 | {transport_display} |
+| 🏨 住宿类型 | {accommodation_display} |
+| 🍽️ 餐饮偏好 | {food_display} |
+| 🎨 旅行风格 | {", ".join(requirement.get('travel_styles', []))} |
+
+---
+
+## 🗺️ 行程流程图
+```mermaid
+{mermaid_diagram}
+```
+
+---
+
+## 📖 详细行程
+
+{itinerary_details}
+
+---
+
+## 💰 预算明细
+
+{budget_table}
+
+---
+
+## ⚠️ 注意事项
+
+1. **证件准备**：请携带身份证等有效证件
+2. **天气关注**：出行前请关注目的地天气预报
+3. **保险建议**：建议购买旅行意外险
+4. **紧急联系**：记录当地紧急救援电话
+
+*本报告由 AI 旅行规划助手自动生成*  
+*生成时间：{__import__('datetime').datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*
+"""
 
     return Command(update={
         "messages": [
             ToolMessage(
-                content=f"🎉 订单生成成功！\n"
-                        f"📋 订单号：{order_id}\n"
-                        f"💳 支付链接：https://pay.example.com/{order_id}\n\n"
-                        f"感谢使用智能旅行规划系统！",
+                content=f"🎉 旅行规划报告已生成！\n\n"
+                        f"📍 目的地：{destination}\n"
+                        f"🗓️ 行程：{requirement.get('travel_days', 0)} 天\n"
+                        f"💰 预算：{budget.get('total', 0):.2f} 元\n\n"
+                        f"报告已保存，您可以随时查看或导出。",
                 tool_call_id=runtime.tool_call_id
             )
         ],
-        "order_id": order_id,
+        "report": report,
         # 流程结束，不再更新 current_step
     })
 
@@ -463,7 +588,7 @@ ALL_STEPS = [
     "food_planning",                # 步骤5：餐饮规划
     "itinerary_generation",         # 步骤6：行程生成
     "budget_summarization",         # 步骤7：预算汇总
-    "order_generation"              # 步骤8：订单生成
+    "report_generation"              # 步骤8：报告生成
 ]
 
 # 步骤中文名称映射
@@ -475,7 +600,7 @@ STEP_LABELS = {
     "food_planning": "餐饮规划",
     "itinerary_generation": "行程生成",
     "budget_summarization": "预算汇总",
-    "order_generation": "订单生成"
+    "report_generation": "报告生成"
 }
 
 # 每个步骤回退时需要清除的状态字段
@@ -487,7 +612,7 @@ STEP_STATE_FIELDS = {
     "food_planning": ["selected_food_types", "food_options"],
     "itinerary_generation": ["itinerary"],
     "budget_summarization": ["budget"],
-    "order_generation": ["order_id"]
+    "order_generation": ["report"]
 }
 
 

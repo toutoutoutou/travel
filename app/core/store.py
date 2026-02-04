@@ -47,9 +47,9 @@ class StoreManager:
 
             self.pool = AsyncConnectionPool(
                 conninfo=settings.database_url,
-                min_size=2,
+                min_size=4,
                 max_size=20,
-                timeout=30,
+                timeout=300,
                 kwargs={"autocommit": True} # LangGraph Store 通常建议 autocommit
             )
 

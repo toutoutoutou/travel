@@ -6,11 +6,10 @@
 @File    : test_destination_router.py
 @Software: PyCharm
 """
-import pytest
-
 """
 测试目的地 Router
 """
+import pytest
 import asyncio
 from app.agents.routers.destination_router import create_destination_router
 

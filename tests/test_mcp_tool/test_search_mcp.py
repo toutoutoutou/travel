@@ -6,9 +6,8 @@
 @File    : test_search_mcp.py
 @Software: PyCharm
 """
-import pytest
-
 """测试搜索 MCP Server"""
+import pytest
 import asyncio
 from app.mcp_core.servers.search_server import search_travel_info
 

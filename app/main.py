@@ -1,8 +1,6 @@
 """
 FastAPI 应用入口
 """
-# 不要在这里设置事件循环策略！由 run.py 负责
-
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware

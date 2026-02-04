@@ -52,9 +52,9 @@ class CheckpointerManager:
             # 创建异步连接池
             self.pool = AsyncConnectionPool(
                 conninfo=settings.database_url,
-                min_size=2,  # 最小连接数
-                max_size=20,  # 最大连接数
-                timeout=30,  # 连接超时（秒）
+                min_size=5,  # 最小连接数
+                max_size=30,  # 最大连接数
+                timeout=300,  # 连接超时（秒）
                 #open=False,
             )
 

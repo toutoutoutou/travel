@@ -1,11 +1,3 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-@Time    : 2026/1/5 16:12
-@Author  : GGBOND
-@File    : state
-@Software: PyCharm
-"""
 """
 TravelState 状态定义
 使用 TypedDict + Annotated 实现类型安全和状态合并
@@ -25,7 +17,8 @@ PlanningStep = Literal[
     "food_planning",                # 餐饮规划
     "itinerary_generation",         # 行程生成
     "budget_summarization",         # 预算汇总
-    "order_generation"              # 订单生成
+    "report_generation"             # 报告生成
+    #"order_generation"             # 订单生成
 ]
 
 TravelStyle = Literal[
@@ -65,7 +58,7 @@ FoodType = Literal[
 
 class UserRequirement(TypedDict):
     """用户旅行需求"""
-    departure_city: str             #出发地点
+    departure_city: str             # 出发地点
     destination: str                # 目的地
     departure_date: str             # 出发日期（YYYY-MM-DD）
     travel_days: int                # 出行天数
@@ -166,7 +159,8 @@ class TravelState(AgentState):
     # ========== 最终结果 ==========
     itinerary: NotRequired[list[ItineraryDay]]  # 行程安排
     budget: NotRequired[BudgetBreakdown]        # 预算明细
-    order_id: NotRequired[str]                  # 订单号
+    report: NotRequired[str]                    # 旅行报告（Markdown 格式）
+    #order_id: NotRequired[str]                 # 订单号
 
     # ========== 审批状态 ==========
     approval_pending: NotRequired[bool] # 是否等待审批

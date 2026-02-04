@@ -6,11 +6,10 @@
 @File    : test_transport_subagents.py
 @Software: PyCharm
 """
-import pytest
-
 """
 测试交通规划 Subagents 系统
 """
+import pytest
 import asyncio
 from app.agents.subagents.transport_coordinator import create_transport_coordinator
 

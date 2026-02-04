@@ -1,11 +1,3 @@
-# !/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-@Time    : 2026/1/6 14:24
-@Author  : GGBOND
-@File    : middleware.py
-@Software: PyCharm
-"""
 from jinja2 import Template
 from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse
 from typing import Callable, Any
