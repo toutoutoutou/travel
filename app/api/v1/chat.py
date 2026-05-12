@@ -33,7 +33,7 @@ async def save_message(
         conversation_id=conversation_id,
         role=role,
         content=content,
-        metadata=metadata or {}
+        extra_info=metadata or {}
     )
 
     db.add(message)

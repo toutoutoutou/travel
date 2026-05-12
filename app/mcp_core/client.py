@@ -137,7 +137,7 @@ class MCPClientManager:
             raise RuntimeError("MCP 客户端未初始化，请先调用 initialize()")
 
         # 如果已缓存，直接返回
-        if self._tools:
+        if self._tools is not None:
             return self._tools
 
         # 否则重新获取
